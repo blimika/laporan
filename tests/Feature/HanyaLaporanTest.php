@@ -634,4 +634,48 @@ class HanyaLaporanTest extends TestCase
         // Existing report text must be preserved
         $this->assertStringContainsString('Pengawasan telah dilaksanakan di 5 blok sensus dengan lancar.', $html);
     }
+
+    public function test_hanya_laporan_index_wraps_long_kategori_and_uses_fixed_desktop_table(): void
+    {
+        $satker = Satker::create([
+            'nama' => 'BPS Kota Mataram',
+            'kode' => '5271',
+        ]);
+
+        $user = User::create([
+            'name' => 'Operator Layout',
+            'username' => 'operatorlayout',
+            'email' => 'operatorlayout@test.com',
+            'password' => bcrypt('password'),
+            'role' => 'admin',
+            'satker_id' => $satker->id,
+        ]);
+
+        $longKategori = 'Pemeriksaan dan Pengawasan Lapangan Survei Usaha/Perusahaan Penyedia Jasa Akomodasi Bulanan (VHTS)';
+
+        HanyaLaporan::create([
+            'nama_pegawai' => 'I Ketut Gede Ari Utama Putra, S.Tr.Stat',
+            'nip_pegawai' => '199501012020121001',
+            'nomor_st' => 'B-1535BDA/52710/SS.330/2026',
+            'nomor_spd' => '2177.01/560660-92800/TRANSLOK-2902/09/2026',
+            'tgl_laporan' => '2026-11-19',
+            'tgl_perjalanan' => '2026-11-19',
+            'lokasi_perjalanan' => 'Kota Mataram',
+            'tujuan_perjalanan' => 'Pemeriksaan dan Pengawasan Lapangan VHTS',
+            'pegawai_ditemui' => 'Manajer Hotel',
+            'kategori' => $longKategori,
+            'hasil_perjalanan' => 'Pelaksanaan pengawasan berjalan lancar.',
+            'satker_id' => $satker->id,
+            'user_id' => $user->id,
+        ]);
+
+        $response = $this->actingAs($user)->get(route('hanya-laporan.index'));
+        $response->assertStatus(200);
+
+        $html = $response->getContent();
+        $this->assertStringContainsString('lg:table-fixed', $html);
+        $this->assertStringContainsString('title="'.$longKategori.'"', $html);
+        $this->assertStringContainsString('<span class="line-clamp-2">'.$longKategori.'</span>', $html);
+        $this->assertStringNotContainsString('<!-- Column 5: Kategori & Bukti Foto -->'."\n".'                                    <td class="px-5 py-4 text-xs whitespace-nowrap">', $html);
+    }
 }

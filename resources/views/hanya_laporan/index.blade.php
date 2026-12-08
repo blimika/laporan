@@ -244,9 +244,9 @@
                                 </span>
                             @endif
                             @if(request('kategori'))
-                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
-                                    Kategori: {{ request('kategori') }}
-                                    <a href="{{ request()->fullUrlWithQuery(['kategori' => null]) }}" class="text-amber-400 hover:text-amber-700">&times;</a>
+                                <span class="inline-flex items-center gap-1 max-w-full px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200" title="{{ request('kategori') }}">
+                                    <span class="truncate">Kategori: {{ request('kategori') }}</span>
+                                    <a href="{{ request()->fullUrlWithQuery(['kategori' => null]) }}" class="text-amber-400 hover:text-amber-700 shrink-0">&times;</a>
                                 </span>
                             @endif
                             @if(request('has_foto'))
@@ -269,13 +269,13 @@
             <!-- Main Table Card -->
             <div class="bg-white rounded-xl shadow-xs border border-gray-100 overflow-hidden">
                 <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-gray-200 text-left text-sm">
+                    <table class="min-w-[960px] lg:min-w-0 w-full lg:table-fixed divide-y divide-gray-200 text-left text-sm">
                         <thead class="bg-gray-50/75">
                             <tr>
-                                <th scope="col" class="px-5 py-3.5 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                                <th scope="col" class="lg:w-[10%] px-3 py-3 text-[11px] font-semibold text-gray-500 uppercase tracking-wider">
                                     <a href="{{ request()->fullUrlWithQuery(['sort' => 'tgl_perjalanan', 'direction' => ($sort == 'tgl_perjalanan' && $direction == 'asc') ? 'desc' : 'asc']) }}" class="group inline-flex items-center gap-1 hover:text-gray-900">
                                         <span>Waktu & Tanggal</span>
-                                        <span class="text-gray-400 group-hover:text-gray-700">
+                                        <span class="text-gray-400 group-hover:text-gray-700 shrink-0">
                                             @if($sort == 'tgl_perjalanan')
                                                 <svg class="h-3.5 w-3.5 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $direction == 'asc' ? 'M5 15l7-7 7 7' : 'M19 9l-7 7-7-7' }}"/>
@@ -288,10 +288,10 @@
                                         </span>
                                     </a>
                                 </th>
-                                <th scope="col" class="px-5 py-3.5 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                                <th scope="col" class="lg:w-[15%] px-3 py-3 text-[11px] font-semibold text-gray-500 uppercase tracking-wider">
                                     <a href="{{ request()->fullUrlWithQuery(['sort' => 'nomor_st', 'direction' => ($sort == 'nomor_st' && $direction == 'asc') ? 'desc' : 'asc']) }}" class="group inline-flex items-center gap-1 hover:text-gray-900">
                                         <span>Nomor ST & SPD</span>
-                                        <span class="text-gray-400 group-hover:text-gray-700">
+                                        <span class="text-gray-400 group-hover:text-gray-700 shrink-0">
                                             @if($sort == 'nomor_st')
                                                 <svg class="h-3.5 w-3.5 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $direction == 'asc' ? 'M5 15l7-7 7 7' : 'M19 9l-7 7-7-7' }}"/>
@@ -304,10 +304,10 @@
                                         </span>
                                     </a>
                                 </th>
-                                <th scope="col" class="px-5 py-3.5 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                                <th scope="col" class="lg:w-[17%] px-3 py-3 text-[11px] font-semibold text-gray-500 uppercase tracking-wider">
                                     <a href="{{ request()->fullUrlWithQuery(['sort' => 'nama_pegawai', 'direction' => ($sort == 'nama_pegawai' && $direction == 'asc') ? 'desc' : 'asc']) }}" class="group inline-flex items-center gap-1 hover:text-gray-900">
                                         <span>Pegawai Pelaksana</span>
-                                        <span class="text-gray-400 group-hover:text-gray-700">
+                                        <span class="text-gray-400 group-hover:text-gray-700 shrink-0">
                                             @if($sort == 'nama_pegawai')
                                                 <svg class="h-3.5 w-3.5 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $direction == 'asc' ? 'M5 15l7-7 7 7' : 'M19 9l-7 7-7-7' }}"/>
@@ -320,10 +320,10 @@
                                         </span>
                                     </a>
                                 </th>
-                                <th scope="col" class="px-5 py-3.5 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                                <th scope="col" class="lg:w-[20%] px-3 py-3 text-[11px] font-semibold text-gray-500 uppercase tracking-wider">
                                     <a href="{{ request()->fullUrlWithQuery(['sort' => 'lokasi_perjalanan', 'direction' => ($sort == 'lokasi_perjalanan' && $direction == 'asc') ? 'desc' : 'asc']) }}" class="group inline-flex items-center gap-1 hover:text-gray-900">
                                         <span>Lokasi & Maksud Perjalanan</span>
-                                        <span class="text-gray-400 group-hover:text-gray-700">
+                                        <span class="text-gray-400 group-hover:text-gray-700 shrink-0">
                                             @if($sort == 'lokasi_perjalanan' || $sort == 'tujuan_perjalanan')
                                                 <svg class="h-3.5 w-3.5 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $direction == 'asc' ? 'M5 15l7-7 7 7' : 'M19 9l-7 7-7-7' }}"/>
@@ -336,13 +336,13 @@
                                         </span>
                                     </a>
                                 </th>
-                                <th scope="col" class="px-5 py-3.5 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                                <th scope="col" class="lg:w-[18%] px-3 py-3 text-[11px] font-semibold text-gray-500 uppercase tracking-wider">
                                     Kategori & Bukti Foto
                                 </th>
-                                <th scope="col" class="px-5 py-3.5 text-center text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                                <th scope="col" class="lg:w-[8%] px-2 py-3 text-center text-[11px] font-semibold text-gray-500 uppercase tracking-wider">
                                     Pembuat
                                 </th>
-                                <th scope="col" class="px-5 py-3.5 text-center text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                                <th scope="col" class="lg:w-[12%] px-2 py-3 text-center text-[11px] font-semibold text-gray-500 uppercase tracking-wider">
                                     Aksi
                                 </th>
                             </tr>
@@ -390,24 +390,24 @@
                                 <tr class="hover:bg-purple-50/30 transition-colors">
 
                                     <!-- Column 1: Waktu & Tanggal -->
-                                    <td class="px-5 py-4 whitespace-nowrap text-xs">
-                                        <div class="font-semibold text-gray-900 flex items-center gap-1.5">
+                                    <td class="px-3 py-3 text-xs">
+                                        <div class="font-semibold text-gray-900 flex items-center gap-1 whitespace-nowrap">
                                             <svg class="w-3.5 h-3.5 text-purple-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                                             </svg>
                                             <span>{{ $lap->tgl_perjalanan ? $lap->tgl_perjalanan->format('d/m/Y') : '-' }}</span>
                                         </div>
-                                        <div class="text-[11px] text-gray-400 mt-1">
+                                        <div class="text-[10.5px] text-gray-400 mt-1 leading-tight">
                                             Laporan: {{ $lap->tgl_laporan ? $lap->tgl_laporan->format('d/m/Y') : '-' }}
                                         </div>
                                     </td>
 
                                     <!-- Column 2: Nomor ST & SPD -->
-                                    <td class="px-5 py-4 text-xs">
-                                        <div class="flex items-center gap-1.5">
-                                            <span class="font-bold text-gray-900 font-mono tracking-tight">{{ $lap->nomor_st ?? '-' }}</span>
+                                    <td class="px-3 py-3 text-xs">
+                                        <div class="flex items-start gap-1 min-w-0">
+                                            <span class="font-bold text-gray-900 font-mono tracking-tight break-all leading-snug">{{ $lap->nomor_st ?? '-' }}</span>
                                             @if($lap->nomor_st)
-                                                <button type="button" onclick="navigator.clipboard.writeText('{{ $lap->nomor_st }}'); alert('Nomor ST disalin!');" class="text-gray-300 hover:text-purple-600 transition" title="Salin Nomor ST">
+                                                <button type="button" onclick="navigator.clipboard.writeText('{{ $lap->nomor_st }}'); alert('Nomor ST disalin!');" class="text-gray-300 hover:text-purple-600 transition shrink-0 mt-0.5" title="Salin Nomor ST">
                                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                                                 </button>
                                             @endif
@@ -415,7 +415,7 @@
 
                                         <div class="mt-1">
                                             @if($lap->nomor_spd)
-                                                <span class="inline-flex items-center gap-1 text-[11px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                                                <span class="inline-block max-w-full text-[10.5px] font-mono text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 break-all leading-tight" title="SPD: {{ $lap->nomor_spd }}">
                                                     SPD: {{ $lap->nomor_spd }}
                                                 </span>
                                             @else
@@ -425,18 +425,18 @@
                                     </td>
 
                                     <!-- Column 3: Pegawai Pelaksana -->
-                                    <td class="px-5 py-4 text-xs">
-                                        <div class="flex items-center gap-2.5">
+                                    <td class="px-3 py-3 text-xs">
+                                        <div class="flex items-center gap-2 min-w-0">
                                             @php
                                                 $nama = $lap->nama_pegawai ?? 'Pegawai';
                                                 $initials = collect(explode(' ', $nama))->map(fn($w) => mb_substr($w, 0, 1))->take(2)->join('');
                                             @endphp
-                                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-purple-500 to-indigo-600 text-white font-bold flex items-center justify-center text-xs shrink-0 shadow-xs">
+                                            <div class="hidden xl:flex w-7 h-7 rounded-full bg-gradient-to-br from-purple-500 to-indigo-600 text-white font-bold items-center justify-center text-[11px] shrink-0 shadow-xs">
                                                 {{ strtoupper($initials) }}
                                             </div>
-                                            <div>
-                                                <div class="font-bold text-gray-900 leading-snug">{{ $lap->nama_pegawai ?? '-' }}</div>
-                                                <div class="text-[11px] text-gray-500 font-mono mt-0.5">
+                                            <div class="min-w-0 flex-1">
+                                                <div class="font-bold text-gray-900 leading-snug break-words">{{ $lap->nama_pegawai ?? '-' }}</div>
+                                                <div class="text-[10.5px] text-gray-500 font-mono mt-0.5 break-all">
                                                     {{ $lap->nip_pegawai ? 'NIP: ' . $lap->nip_pegawai : '-' }}
                                                 </div>
                                             </div>
@@ -444,41 +444,44 @@
                                     </td>
 
                                     <!-- Column 4: Lokasi & Maksud Perjalanan -->
-                                    <td class="px-5 py-4 text-xs max-w-xs">
-                                        <div class="flex items-start gap-1 font-semibold text-gray-900">
+                                    <td class="px-3 py-3 text-xs">
+                                        <div class="flex items-start gap-1 font-semibold text-gray-900 min-w-0">
                                             <svg class="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
                                             </svg>
-                                            <span class="truncate" title="{{ $lap->lokasi_perjalanan }}">{{ $lap->lokasi_perjalanan }}</span>
+                                            <span class="truncate min-w-0 flex-1" title="{{ $lap->lokasi_perjalanan }}">{{ $lap->lokasi_perjalanan }}</span>
 
                                             @if($lap->stamp_koordinat)
-                                                <a href="https://maps.google.com/?q={{ $lap->stamp_koordinat }}" target="_blank" class="text-rose-500 hover:text-rose-700 ml-1 inline-flex shrink-0" title="Buka Koordinat di Google Maps ({{ $lap->stamp_koordinat }})">
+                                                <a href="https://maps.google.com/?q={{ $lap->stamp_koordinat }}" target="_blank" class="text-rose-500 hover:text-rose-700 inline-flex shrink-0 mt-0.5" title="Buka Koordinat di Google Maps ({{ $lap->stamp_koordinat }})">
                                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                                                 </a>
                                             @endif
                                         </div>
 
-                                        <div class="text-gray-500 text-[11px] mt-1 line-clamp-2 leading-relaxed" title="{{ $lap->tujuan_perjalanan }}">
+                                        <div class="text-gray-500 text-[11px] mt-1 line-clamp-2 leading-relaxed break-words" title="{{ $lap->tujuan_perjalanan }}">
                                             {{ $lap->tujuan_perjalanan }}
                                         </div>
 
                                         @if($lap->pegawai_ditemui)
-                                            <div class="text-[10px] text-gray-400 mt-1">
+                                            <div class="text-[10px] text-gray-400 mt-1 truncate" title="Narasumber: {{ $lap->pegawai_ditemui }}">
                                                 Narasumber: <span class="font-medium text-gray-600">{{ $lap->pegawai_ditemui }}</span>
                                             </div>
                                         @endif
                                     </td>
 
                                     <!-- Column 5: Kategori & Bukti Foto -->
-                                    <td class="px-5 py-4 text-xs whitespace-nowrap">
+                                    <td class="px-3 py-3 text-xs">
                                         <div>
-                                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-purple-50 text-purple-700 border border-purple-200">
-                                                {{ $lap->kategori }}
+                                            <span
+                                                class="inline-block max-w-full px-2 py-0.5 rounded-md text-[11px] font-semibold bg-purple-50 text-purple-700 border border-purple-200 leading-snug whitespace-normal break-words"
+                                                title="{{ $lap->kategori }}"
+                                            >
+                                                <span class="line-clamp-2">{{ $lap->kategori }}</span>
                                             </span>
                                         </div>
 
-                                        <div class="mt-2 flex items-center gap-2">
+                                        <div class="mt-2 flex flex-wrap items-center gap-1.5">
                                             @if($lap->dokumentasi->count() > 0)
                                                 <button
                                                     type="button"
@@ -491,7 +494,7 @@
                                                             <img class="inline-block h-6 w-6 rounded-full ring-2 ring-white object-cover group-hover:scale-105 transition-transform" src="{{ asset($dok->file_path) }}" alt="Foto">
                                                         @endforeach
                                                     </div>
-                                                    <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 group-hover:bg-emerald-100 transition">
+                                                    <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 group-hover:bg-emerald-100 transition whitespace-nowrap">
                                                         {{ $lap->dokumentasi->count() }} Foto
                                                     </span>
                                                 </button>
@@ -500,7 +503,7 @@
                                             @endif
 
                                             @if($lap->ada_dpr)
-                                                <span class="text-[10px] font-semibold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200 font-mono" title="Lampiran DPR: Rp {{ number_format($lap->nilai_dpr, 0, ',', '.') }}">
+                                                <span class="text-[10px] font-semibold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200 font-mono whitespace-nowrap" title="Lampiran DPR: Rp {{ number_format($lap->nilai_dpr, 0, ',', '.') }}">
                                                     DPR
                                                 </span>
                                             @endif
@@ -508,21 +511,24 @@
                                     </td>
 
                                     <!-- Column 6: Pembuat -->
-                                    <td class="px-5 py-4 whitespace-nowrap text-center text-xs text-gray-500">
-                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-gray-100 text-gray-700 font-mono">
-                                            {{ $lap->user ? ($lap->user->username ?? $lap->user->name) : '-' }}
+                                    @php
+                                        $pembuatLabel = $lap->user ? ($lap->user->username ?? $lap->user->name) : '-';
+                                    @endphp
+                                    <td class="px-2 py-3 text-center text-xs text-gray-500">
+                                        <span class="inline-block max-w-full truncate px-1.5 py-0.5 rounded text-[11px] font-medium bg-gray-100 text-gray-700 font-mono align-middle" title="{{ $pembuatLabel }}">
+                                            {{ $pembuatLabel }}
                                         </span>
                                     </td>
 
                                     <!-- Column 7: Aksi -->
-                                    <td class="px-5 py-4 whitespace-nowrap text-center text-xs">
-                                        <div class="flex items-center justify-center gap-1" x-data="{ open: false }">
+                                    <td class="px-2 py-3 whitespace-nowrap text-center text-xs">
+                                        <div class="flex items-center justify-center gap-0.5" x-data="{ open: false }">
 
                                             <!-- Action 1: Lihat Detail Modal -->
                                             <button
                                                 type="button"
                                                 onclick="openDetailModal({{ json_encode($modalData) }})"
-                                                class="p-1.5 rounded-lg text-purple-600 hover:text-purple-900 hover:bg-purple-50 transition"
+                                                class="p-1 rounded-lg text-purple-600 hover:text-purple-900 hover:bg-purple-50 transition"
                                                 title="Lihat Detail Lengkap Laporan"
                                             >
                                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -535,7 +541,7 @@
                                             <a
                                                 href="{{ route('export.hanya-laporan', $lap->id) }}"
                                                 target="_blank"
-                                                class="p-1.5 rounded-lg text-emerald-600 hover:text-emerald-900 hover:bg-emerald-50 transition"
+                                                class="p-1 rounded-lg text-emerald-600 hover:text-emerald-900 hover:bg-emerald-50 transition"
                                                 title="Cetak Dokumen Lengkap (PDF)"
                                             >
                                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -546,7 +552,7 @@
                                             <!-- Action 3: Download Word -->
                                             <a
                                                 href="{{ route('export.hanya-laporan.word', $lap->id) }}"
-                                                class="p-1.5 rounded-lg text-blue-700 hover:text-blue-900 hover:bg-blue-50 transition"
+                                                class="p-1 rounded-lg text-blue-700 hover:text-blue-900 hover:bg-blue-50 transition"
                                                 title="Download Laporan Format Word (.doc)"
                                             >
                                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -557,7 +563,7 @@
                                             <!-- Action 4: Duplikasi / Salin -->
                                             <a
                                                 href="{{ route('hanya-laporan.create', ['copy_from' => $lap->id]) }}"
-                                                class="p-1.5 rounded-lg text-amber-600 hover:text-amber-900 hover:bg-amber-50 transition"
+                                                class="p-1 rounded-lg text-amber-600 hover:text-amber-900 hover:bg-amber-50 transition"
                                                 title="Duplikasi / Salin Data ke Laporan Baru"
                                             >
                                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -570,7 +576,7 @@
                                                 <button
                                                     @click="open = !open"
                                                     type="button"
-                                                    class="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition"
+                                                    class="p-1 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition"
                                                     title="Menu Lainnya"
                                                 >
                                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
